@@ -1,0 +1,900 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BossCard from '../components/BossCard.astro';
+import QuestCard from '../components/QuestCard.astro';
+import { projects, skills, profile } from '../data/projects';
+
+const bosses = projects.filter((p) => p.featured);
+const quests = projects.filter((p) => !p.featured);
+const techCount = new Set(projects.flatMap((p) => p.stack)).size;
+
+const intro =
+  '¡Hola! Soy Fabrizio, estudiante de Ingeniería de Sistemas en la UPAO. Construyo backends con FastAPI, muevo datos a escala y le meto IA a todo lo que se deja. Abajo están los niveles que ya superé.';
+
+const bars = [
+  { label: 'Backend', value: 90 },
+  { label: 'Datos / ML', value: 75 },
+  { label: 'Frontend', value: 60 },
+  { label: 'Café', value: 100, note: 'MAX' },
+];
+---
+
+<Layout>
+  <!-- ============ HUD / NAV ============ -->
+  <header class="hud">
+    <div class="wrap hud__inner">
+      <a class="hud__logo" href="#top" aria-label="Inicio">
+        <span class="hud__heart" aria-hidden="true">♥</span> FAB<span class="dim">.EXE</span>
+      </a>
+      <nav class="hud__nav" aria-label="Principal">
+        <a href="#bosses">Proyectos</a>
+        <a href="#quests">Side quests</a>
+        <a href="#inventario">Skills</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button class="hud__crt" id="crt-toggle" type="button" aria-pressed="true" title="Activar o quitar las líneas CRT">
+        CRT
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="hero__ready">
+            <span class="blink">▶</span> PLAYER 1 · READY
+          </p>
+          <h1 class="hero__title">
+            <span>FABRIZIO</span>
+          </h1>
+          <p class="hero__role">Backend · Datos · IA</p>
+
+          <div class="dialog px-box">
+            <span class="dialog__name">FABRIZIO</span>
+            <p class="dialog__text" id="typewriter" data-text={intro}>{intro}</p>
+            <span class="dialog__next blink" aria-hidden="true">▼</span>
+          </div>
+
+          <div class="hero__cta">
+            <a class="btn" href="#bosses">▶ Start</a>
+            <a class="btn btn--ghost" href="#contacto">✉ Contacto</a>
+          </div>
+        </div>
+
+        <aside class="char px-box" aria-label="Ficha del personaje">
+          <div class="char__head">
+            <span>PERSONAJE</span>
+            <span class="red">1P</span>
+          </div>
+
+          <div class="char__avatar" title="Pasa el cursor para quitar los pixeles">
+            <img class="char__pixel" src="/img/avatar-pixel.png" alt="" width="56" height="56" />
+            <img class="char__real" src="/img/avatar.png" alt="Avatar de FAB.EXE: unas gafas de visión" width="400" height="400" loading="lazy" />
+          </div>
+
+          <dl class="char__info">
+            <div><dt>NOMBRE</dt><dd>{profile.name}</dd></div>
+            <div><dt>CLASE</dt><dd>Dev</dd></div>
+          </dl>
+
+          <ul class="bars">
+            {bars.map((b) => (
+              <li>
+                <span class="bars__label">{b.label}</span>
+                <span class="bars__track" role="meter" aria-valuenow={b.value} aria-valuemin="0" aria-valuemax="100" aria-label={b.label}>
+                  <span class="bars__fill" style={`--v:${b.value}%`}></span>
+                </span>
+                <span class="bars__note">{b.note ?? ''}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="char__score">
+            <div><span class="red">{projects.length}</span> niveles</div>
+            <div><span class="red">{techCount}</span> techs</div>
+            <div><span class="red">∞</span> bugs</div>
+          </div>
+        </aside>
+      </div>
+
+      <a class="hero__scroll" href="#bosses" aria-label="Bajar a los proyectos">
+        <span class="blink">PRESS START ▼</span>
+      </a>
+    </section>
+
+    <!-- ============ BOSSES ============ -->
+    <section class="section" id="bosses">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-kicker">WORLD 1 · PROYECTOS DESTACADOS</span>
+          <h2 class="section-title">BOSS LEVELS</h2>
+          <p class="section-sub">
+            Los proyectos más grandes: un proyecto real de hackathon, un sistema para un cliente, Big Data y un experimento que se volvió muy personal.
+          </p>
+        </div>
+        <div class="boss-grid">
+          {bosses.map((p, i) => <BossCard project={p} index={i} />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUESTS ============ -->
+    <section class="section" id="quests">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-kicker">WORLD 2 · OTROS PROYECTOS</span>
+          <h2 class="section-title">SIDE QUESTS</h2>
+          <p class="section-sub">
+            Agentes de IA, hardware, visión por computadora y machine learning. Proyectos más chicos donde probé cosas nuevas.
+          </p>
+        </div>
+        <div class="quest-grid">
+          {quests.map((p, i) => <QuestCard project={p} index={i} />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INVENTARIO ============ -->
+    <section class="section" id="inventario">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="section-kicker">WORLD 3 · HABILIDADES</span>
+          <h2 class="section-title">INVENTARIO</h2>
+          <p class="section-sub">Las herramientas que llevo en la mochila. Los corazones dicen cuánto las he usado.</p>
+        </div>
+        <div class="inv-grid">
+          {skills.map((s) => (
+            <div class="inv px-box reveal">
+              <div class="inv__head">
+                <h3>{s.group}</h3>
+                <span class="inv__hearts" aria-label={`Nivel ${s.level} de 5`}>
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <span class={i < s.level ? 'on' : 'off'}>♥</span>
+                  ))}
+                </span>
+              </div>
+              <ul class="inv__slots">
+                {s.items.map((it) => <li>{it}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="section continue" id="contacto">
+      <div class="wrap">
+        <div class="continue__box px-box reveal">
+          <p class="continue__q">CONTINUE?</p>
+          <p class="continue__count" id="countdown" aria-hidden="true">9</p>
+          <p class="continue__text">
+            ¿Tienes un proyecto, una práctica o solo quieres hablar de código? Escríbeme y responderé lo más rápido que pueda… si el contador llega a cero, necesitaré otra moneda.
+          </p>
+          <div class="continue__actions">
+            <a class="btn" href={`mailto:${profile.email}`}>✉ Email</a>
+            <a class="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noopener">in LinkedIn</a>
+            <a class="btn btn--ghost" href={profile.github} target="_blank" rel="noopener">◆ GitHub</a>          </div>
+          <p class="continue__mail">{profile.email}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© {new Date().getFullYear()} {profile.name}</p>
+      <p class="dim">Hecho con café y pixeles · <span class="hint">↑↑↓↓←→←→BA</span></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__icon" aria-hidden="true">🏆</span>
+    <div>
+      <p class="toast__title">LOGRO DESBLOQUEADO</p>
+      <p class="toast__text" id="toast-text"></p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Texto tipo máquina de escribir ---- */
+  const tw = document.getElementById('typewriter');
+  if (tw && !reduced) {
+    const full = tw.dataset.text ?? '';
+    tw.textContent = '';
+    tw.setAttribute('aria-label', full);
+    let i = 0;
+    const tick = () => {
+      tw.textContent = full.slice(0, ++i);
+      if (i < full.length) setTimeout(tick, full[i - 1] === '.' ? 260 : 22);
+    };
+    setTimeout(tick, 400);
+  }
+
+  /* ---- Revelado al hacer scroll ---- */
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      }
+    },
+    { threshold: 0.12 },
+  );
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  /* ---- Toggle CRT ---- */
+  const crt = document.getElementById('crt-toggle');
+  const setCrt = (on: boolean) => {
+    document.body.classList.toggle('no-crt', !on);
+    crt?.setAttribute('aria-pressed', String(on));
+  };
+  try {
+    if (localStorage.getItem('crt') === 'off') setCrt(false);
+  } catch {}
+  crt?.addEventListener('click', () => {
+    const on = document.body.classList.contains('no-crt');
+    setCrt(on);
+    try {
+      localStorage.setItem('crt', on ? 'on' : 'off');
+    } catch {}
+  });
+
+  /* ---- Toast de logros ---- */
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toast-text');
+  let toastTimer: number | undefined;
+  const achievement = (text: string) => {
+    if (!toast || !toastText) return;
+    toastText.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3800);
+  };
+
+  /* ---- Cuenta regresiva CONTINUE? ---- */
+  const cd = document.getElementById('countdown');
+  const contact = document.getElementById('contacto');
+  let started = false;
+  if (cd && contact) {
+    new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting || started) return;
+        started = true;
+        achievement('Llegaste al final del portafolio');
+        if (reduced) return;
+        let n = 9;
+        const id = setInterval(() => {
+          n--;
+          if (n < 0) {
+            cd.textContent = 'INSERT COIN';
+            cd.classList.add('coin');
+            clearInterval(id);
+            return;
+          }
+          cd.textContent = String(n);
+        }, 1000);
+      },
+      { threshold: 0.5 },
+    ).observe(contact);
+  }
+
+  /* ---- Código Konami ---- */
+  const seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let pos = 0;
+  window.addEventListener('keydown', (e) => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    pos = k === seq[pos] ? pos + 1 : k === seq[0] ? 1 : 0;
+    if (pos === seq.length) {
+      pos = 0;
+      achievement('Código Konami · +30 vidas');
+      if (!reduced) coinRain();
+    }
+  });
+
+  function coinRain() {
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('span');
+      c.className = 'coin-drop';
+      c.textContent = Math.random() > 0.3 ? '♥' : '1UP';
+      c.style.left = `${Math.random() * 100}vw`;
+      c.style.animationDelay = `${Math.random() * 1.2}s`;
+      c.style.fontSize = `${14 + Math.random() * 18}px`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3500);
+    }
+  }
+</script>
+
+<style>
+  .red {
+    color: var(--red);
+  }
+  .dim {
+    color: var(--dim);
+  }
+
+  /* ---------- HUD ---------- */
+  .hud {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 7, 7, 0.92);
+    border-bottom: 4px solid var(--red);
+    backdrop-filter: blur(4px);
+  }
+
+  .hud__inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 64px;
+  }
+
+  .hud__logo {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .hud__heart {
+    color: var(--red);
+    display: inline-block;
+    animation: beat 1.2s steps(2) infinite;
+  }
+
+  @keyframes beat {
+    50% {
+      transform: scale(1.25);
+    }
+  }
+
+  .hud__nav {
+    display: flex;
+    gap: 22px;
+    margin-left: auto;
+  }
+
+  .hud__nav a {
+    font-family: var(--font-pixel);
+    font-size: 0.58rem;
+    color: var(--ink);
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 6px 0;
+  }
+
+  .hud__nav a:hover {
+    color: var(--red);
+  }
+
+  .hud__nav a:hover::before {
+    content: '▶ ';
+  }
+
+  .hud__crt {
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    padding: 7px 8px;
+    background: var(--bg);
+    color: var(--red);
+    border: 2px solid var(--red);
+    cursor: pointer;
+  }
+
+  .hud__crt[aria-pressed='false'] {
+    color: var(--dim);
+    border-color: var(--dim);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    padding: 72px 0 40px;
+    min-height: calc(100vh - 68px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+  }
+
+  .hero__ready {
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+    color: var(--red);
+  }
+
+  .hero__title {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: clamp(1.9rem, 7vw, 4.2rem);
+    line-height: 1.05;
+    color: #fff;
+    text-shadow:
+      5px 5px 0 var(--red-lo),
+      10px 10px 0 #000;
+  }
+
+  .hero__title .red {
+    text-shadow:
+      5px 5px 0 #fff2,
+      10px 10px 0 #000;
+  }
+
+  .hero__role {
+    font-size: 1.6rem;
+    color: var(--muted);
+  }
+
+  .dialog {
+    --c: #fff;
+    background: #000;
+    padding: 28px 22px 26px;
+    margin-top: 10px;
+    min-height: 150px;
+  }
+
+  .dialog__name {
+    position: absolute;
+    top: -16px;
+    left: 18px;
+    font-family: var(--font-pixel);
+    font-size: 0.55rem;
+    background: var(--red);
+    color: #fff;
+    padding: 6px 10px;
+  }
+
+  .dialog__text {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .dialog__next {
+    position: absolute;
+    right: 14px;
+    bottom: 6px;
+    color: var(--red);
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 10px;
+  }
+
+  /* Ficha de personaje */
+  .char {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .char__head {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-pixel);
+    font-size: 0.55rem;
+    color: var(--muted);
+  }
+
+  .char__avatar {
+    position: relative;
+    width: min(220px, 70%);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    background: var(--red-deep);
+    border: 4px solid var(--red);
+    box-shadow: 8px 8px 0 #000;
+    overflow: hidden;
+  }
+
+  .char__avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .char__pixel {
+    image-rendering: pixelated;
+    z-index: 1;
+    transition: opacity 0.3s steps(3);
+  }
+
+  .char__avatar:hover .char__pixel {
+    opacity: 0;
+  }
+
+  .char__info {
+    margin: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  .char__info div {
+    display: flex;
+    gap: 10px;
+  }
+
+  .char__info dt {
+    flex: none;
+    width: 92px;
+    color: var(--red);
+  }
+
+  .char__info dd {
+    margin: 0;
+    color: #fff;
+  }
+
+  .bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .bars li {
+    display: grid;
+    grid-template-columns: 96px 1fr 34px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bars__label {
+    font-family: var(--font-pixel);
+    font-size: 0.45rem;
+    color: var(--muted);
+  }
+
+  .bars__track {
+    height: 16px;
+    background: #000;
+    border: 2px solid var(--red-lo);
+    padding: 2px;
+  }
+
+  .bars__fill {
+    display: block;
+    height: 100%;
+    width: var(--v);
+    background: repeating-linear-gradient(90deg, var(--red) 0 8px, transparent 8px 10px);
+    animation: fill 1.4s steps(10) both;
+  }
+
+  @keyframes fill {
+    from {
+      width: 0;
+    }
+  }
+
+  .bars__note {
+    font-family: var(--font-pixel);
+    font-size: 0.45rem;
+    color: var(--red);
+  }
+
+  .char__score {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 2px dashed var(--red-lo);
+    font-size: 1.2rem;
+    color: var(--muted);
+  }
+
+  .char__score .red {
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+  }
+
+  .hero__scroll {
+    align-self: center;
+    margin-top: 56px;
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    color: var(--red);
+    text-decoration: none;
+  }
+
+  /* ---------- Grids ---------- */
+  .boss-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .quest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .inv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  /* ---------- Inventario ---------- */
+  .inv {
+    --c: var(--red-lo);
+    padding: 18px;
+  }
+
+  .inv__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .inv__head h3 {
+    font-size: 0.62rem;
+    color: #fff;
+  }
+
+  .inv__hearts {
+    white-space: nowrap;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
+
+  .inv__hearts .on {
+    color: var(--red);
+  }
+
+  .inv__hearts .off {
+    color: var(--red-deep);
+  }
+
+  .inv__slots {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .inv__slots li {
+    background: #000;
+    border: 2px solid var(--panel-2);
+    padding: 6px 8px 5px;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  .inv__slots li:hover {
+    border-color: var(--red);
+    color: #fff;
+  }
+
+  /* ---------- CONTINUE ---------- */
+  .continue {
+    padding-bottom: 96px;
+  }
+
+  .continue__box {
+    --c: var(--red);
+    background: #000;
+    text-align: center;
+    padding: 48px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .continue__q {
+    font-family: var(--font-pixel);
+    font-size: clamp(1.2rem, 5vw, 2.4rem);
+    color: #fff;
+    text-shadow: 5px 5px 0 var(--red-lo);
+  }
+
+  .continue__count {
+    font-family: var(--font-pixel);
+    font-size: clamp(3rem, 12vw, 6rem);
+    color: var(--red);
+    line-height: 1;
+    min-height: 1em;
+  }
+
+  .continue__count.coin {
+    font-size: clamp(1rem, 4vw, 1.6rem);
+    padding: 2rem 0;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .continue__text {
+    max-width: 52ch;
+    color: var(--muted);
+  }
+
+  .continue__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 10px;
+  }
+
+  .continue__mail {
+    margin-top: 6px;
+    color: var(--dim);
+    font-size: 1.2rem;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    border-top: 4px solid var(--red);
+    background: #000;
+    padding: 22px 0;
+    font-size: 1.15rem;
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .hint {
+    color: var(--red-deep);
+  }
+
+  .hint:hover {
+    color: var(--red);
+  }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    z-index: 90;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 12px 16px;
+    background: #000;
+    border: 4px solid var(--red);
+    box-shadow: 6px 6px 0 var(--red-deep);
+    transform: translate(-50%, 160%);
+    transition: transform 0.3s steps(4);
+  }
+
+  .toast.show {
+    transform: translate(-50%, 0);
+  }
+
+  .toast__icon {
+    font-size: 1.6rem;
+  }
+
+  .toast__title {
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--red);
+  }
+
+  .toast__text {
+    font-size: 1.25rem;
+    color: #fff;
+  }
+
+  :global(.coin-drop) {
+    position: fixed;
+    top: -40px;
+    z-index: 95;
+    font-family: var(--font-pixel);
+    color: var(--red);
+    text-shadow: 2px 2px 0 #000;
+    pointer-events: none;
+    animation: drop 2.2s steps(14) forwards;
+  }
+
+  @keyframes drop {
+    to {
+      transform: translateY(110vh);
+    }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .char {
+      max-width: 460px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .boss-grid {
+      grid-template-columns: 1fr;
+    }
+    .quest-grid,
+    .inv-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hud__inner {
+      flex-wrap: wrap;
+      gap: 0 16px;
+      min-height: 0;
+      padding-top: 12px;
+    }
+    .hud__crt {
+      margin-left: auto;
+    }
+    .hud__nav {
+      order: 3;
+      width: 100%;
+      margin: 0;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 10px 0 8px;
+      scrollbar-width: none;
+    }
+    .hud__nav a {
+      white-space: nowrap;
+      font-size: 0.5rem;
+    }
+    .hud__nav a:hover::before {
+      content: none;
+    }
+    .hero {
+      padding-top: 48px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .quest-grid,
+    .inv-grid {
+      grid-template-columns: 1fr;
+    }
+    .section {
+      padding-top: 72px;
+    }
+    .bars li {
+      grid-template-columns: 84px 1fr 30px;
+    }
+  }
+</style>

@@ -1,0 +1,199 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project: p, index } = Astro.props;
+const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
+---
+
+<article class="boss px-box reveal" id={p.slug}>
+  <header class="boss__bar">
+    <span class="boss__stage">BOSS {index + 1}</span>
+    <span class="boss__diff" aria-label={`Dificultad ${p.difficulty} de 5`}>
+      {stars.map((on) => <span class={on ? 'on' : 'off'}>■</span>)}
+    </span>
+  </header>
+
+  <div class="boss__body">
+    <div class="boss__title-row">
+      <span class="boss__icon" aria-hidden="true">{p.icon}</span>
+      <div>
+        <h3 class="boss__title">{p.title}</h3>
+        <p class="boss__kind">{p.kind}</p>
+      </div>
+    </div>
+
+    <p class="boss__tagline">{p.tagline}</p>
+    <p class="boss__desc">{p.description}</p>
+
+    {p.role && (
+      <p class="boss__role">
+        <span>MI ROL:</span> {p.role}
+      </p>
+    )}
+
+    <h4 class="boss__subhead">LOOT OBTENIDO</h4>
+    <ul class="boss__list">
+      {p.highlights.map((h) => <li>{h}</li>)}
+    </ul>
+
+    <ul class="chips" aria-label="Tecnologías">
+      {p.stack.map((s) => <li class="chip">{s}</li>)}
+    </ul>
+
+    <div class="boss__actions">
+      <a class="btn" href={p.repo} target="_blank" rel="noopener">
+        ▶ {p.repoLabel ?? 'Ver código'}
+      </a>
+      {p.demo && (
+        <a class="btn btn--ghost" href={p.demo} target="_blank" rel="noopener">
+          ★ Demo
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .boss {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.1s steps(2);
+  }
+
+  .boss:hover {
+    transform: translate(-3px, -3px);
+  }
+
+  .boss__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--red);
+    color: #000;
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+  }
+
+  .boss__diff {
+    display: flex;
+    gap: 3px;
+    font-size: 0.7rem;
+  }
+
+  .boss__diff .on {
+    color: #000;
+  }
+
+  .boss__diff .off {
+    color: var(--red-lo);
+  }
+
+  .boss__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 20px 26px;
+    flex: 1;
+  }
+
+  .boss__title-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .boss__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
+    background: var(--bg);
+    border: 4px solid var(--red-lo);
+    animation: bob 2.4s steps(4) infinite;
+  }
+
+  .boss:nth-child(2n) .boss__icon {
+    animation-delay: -1.2s;
+  }
+
+  .boss__title {
+    font-size: clamp(0.85rem, 2.4vw, 1.05rem);
+    color: #fff;
+  }
+
+  .boss__kind {
+    margin-top: 8px;
+    color: var(--red-hi);
+    font-size: 1.15rem;
+  }
+
+  .boss__tagline {
+    font-size: 1.55rem;
+    color: #fff;
+    line-height: 1.1;
+  }
+
+  .boss__desc {
+    color: var(--muted);
+  }
+
+  .boss__role {
+    color: var(--ink);
+    padding: 8px 12px;
+    background: var(--bg);
+    border-left: 4px solid var(--red);
+  }
+
+  .boss__role span {
+    font-family: var(--font-pixel);
+    font-size: 0.55rem;
+    color: var(--red);
+    margin-right: 6px;
+  }
+
+  .boss__subhead {
+    font-size: 0.6rem;
+    color: var(--red);
+    margin-top: 4px;
+  }
+
+  .boss__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  .boss__list li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--ink);
+  }
+
+  .boss__list li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 0.9rem;
+    color: var(--red);
+  }
+
+  .boss__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+</style>

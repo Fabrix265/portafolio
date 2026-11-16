@@ -1,0 +1,325 @@
+/* ============================================================
+   FABRIX.EXE — tema 8-bit rojo y negro
+   ============================================================ */
+
+:root {
+  --bg: #0b0707;
+  --bg-2: #140c0c;
+  --panel: #1a0f0f;
+  --panel-2: #241414;
+  --red: #e8152b;
+  --red-hi: #ff4d5e;
+  --red-lo: #8c0b18;
+  --red-deep: #4a050c;
+  --ink: #f6eded;
+  --muted: #b9a5a5;
+  --dim: #6e5a5a;
+
+  --px: 4px; /* tamaño de "pixel" para bordes */
+
+  --font-pixel: 'Press Start 2P', ui-monospace, monospace;
+  --font-body: 'VT323', ui-monospace, monospace;
+
+  --wrap: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  /* rejilla de pixeles muy sutil */
+  background-image:
+    linear-gradient(rgba(232, 21, 43, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 21, 43, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--red);
+  color: #000;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--red-hi);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px dashed var(--red-hi);
+  outline-offset: 4px;
+}
+
+/* Líneas CRT encima de todo */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+}
+
+body.no-crt .scanlines {
+  display: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- Caja pixel: bordes con esquinas recortadas ---------- */
+.px-box {
+  --c: var(--red);
+  position: relative;
+  background: var(--panel);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--c),
+    0 var(--px) 0 0 var(--c),
+    calc(var(--px) * -1) 0 0 0 var(--c),
+    var(--px) 0 0 0 var(--c),
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--red-deep);
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  --c: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-decoration: none;
+  color: #fff;
+  background: var(--red);
+  border: 0;
+  cursor: pointer;
+  box-shadow:
+    0 -4px 0 0 var(--c),
+    0 4px 0 0 var(--c),
+    -4px 0 0 0 var(--c),
+    4px 0 0 0 var(--c),
+    inset -4px -4px 0 0 var(--red-lo),
+    inset 4px 4px 0 0 var(--red-hi),
+    8px 8px 0 0 #000;
+  transition: transform 0.06s steps(1), box-shadow 0.06s steps(1);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    0 -4px 0 0 var(--c),
+    0 4px 0 0 var(--c),
+    -4px 0 0 0 var(--c),
+    4px 0 0 0 var(--c),
+    inset -4px -4px 0 0 var(--red-lo),
+    inset 4px 4px 0 0 var(--red-hi),
+    10px 10px 0 0 #000;
+}
+
+.btn:active {
+  transform: translate(6px, 6px);
+  box-shadow:
+    0 -4px 0 0 var(--c),
+    0 4px 0 0 var(--c),
+    -4px 0 0 0 var(--c),
+    4px 0 0 0 var(--c),
+    inset 4px 4px 0 0 var(--red-lo),
+    inset -4px -4px 0 0 var(--red-hi);
+}
+
+.btn--ghost {
+  --c: var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow:
+    0 -4px 0 0 var(--c),
+    0 4px 0 0 var(--c),
+    -4px 0 0 0 var(--c),
+    4px 0 0 0 var(--c),
+    8px 8px 0 0 var(--red-lo);
+}
+
+.btn--ghost:hover {
+  background: var(--panel-2);
+  box-shadow:
+    0 -4px 0 0 var(--c),
+    0 4px 0 0 var(--c),
+    -4px 0 0 0 var(--c),
+    4px 0 0 0 var(--c),
+    10px 10px 0 0 var(--red-lo);
+}
+
+.btn--ghost:active {
+  box-shadow:
+    0 -4px 0 0 var(--c),
+    0 4px 0 0 var(--c),
+    -4px 0 0 0 var(--c),
+    4px 0 0 0 var(--c);
+}
+
+.btn--sm {
+  padding: 10px 12px;
+  font-size: 0.6rem;
+}
+
+/* ---------- Chips de tecnologías ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.chip {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 5px 8px 4px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 2px solid var(--red-lo);
+}
+
+.chip:hover {
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* ---------- Títulos de sección ---------- */
+.section {
+  padding: 96px 0 24px;
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+
+.section-kicker {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  color: var(--red);
+  letter-spacing: 0.08em;
+}
+
+.section-title {
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  color: var(--ink);
+  text-shadow: 4px 4px 0 var(--red-lo);
+}
+
+.section-sub {
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Revelado al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.4s steps(4),
+    transform 0.4s steps(4);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
