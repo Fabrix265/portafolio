@@ -1,12 +1,15 @@
 ---
-import type { Project } from '../data/projects';
+import { tr, type Project } from '../data/projects';
+import { useT, type Lang } from '../i18n/ui';
 
 interface Props {
   project: Project;
   index: number;
+  lang: Lang;
 }
 
-const { project: p, index } = Astro.props;
+const { project: p, index, lang } = Astro.props;
+const t = useT(lang);
 const num = String(index + 1).padStart(2, '0');
 ---
 
@@ -16,24 +19,24 @@ const num = String(index + 1).padStart(2, '0');
     <span class="quest__num">QUEST {num}</span>
   </div>
 
-  <h3 class="quest__title">{p.title}</h3>
-  <p class="quest__kind">{p.kind}</p>
-  <p class="quest__tagline">{p.tagline}</p>
+  <h3 class="quest__title">{tr(p.title, lang)}</h3>
+  <p class="quest__kind">{tr(p.kind, lang)}</p>
+  <p class="quest__tagline">{tr(p.tagline, lang)}</p>
 
   <details class="quest__more">
-    <summary>+ Más info</summary>
-    <p>{p.description}</p>
+    <summary>{t.moreInfo}</summary>
+    <p>{tr(p.description, lang)}</p>
     <ul>
-      {p.highlights.map((h) => <li>{h}</li>)}
+      {p.highlights.map((h) => <li>{tr(h, lang)}</li>)}
     </ul>
   </details>
 
-  <ul class="chips" aria-label="Tecnologías">
-    {p.stack.map((s) => <li class="chip">{s}</li>)}
+  <ul class="chips" aria-label={t.tech}>
+    {p.stack.map((s) => <li class="chip">{tr(s, lang)}</li>)}
   </ul>
 
   <a class="btn btn--ghost btn--sm quest__link" href={p.repo} target="_blank" rel="noopener">
-    ▶ {p.repoLabel ?? 'Ver código'}
+    ▶ {p.repoLabel ? tr(p.repoLabel, lang) : t.viewCode}
   </a>
 </article>
 

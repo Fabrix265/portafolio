@@ -1,19 +1,22 @@
 ---
-import type { Project } from '../data/projects';
+import { tr, type Project } from '../data/projects';
+import { useT, type Lang } from '../i18n/ui';
 
 interface Props {
   project: Project;
   index: number;
+  lang: Lang;
 }
 
-const { project: p, index } = Astro.props;
+const { project: p, index, lang } = Astro.props;
+const t = useT(lang);
 const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
 ---
 
 <article class="boss px-box reveal" id={p.slug}>
   <header class="boss__bar">
     <span class="boss__stage">BOSS {index + 1}</span>
-    <span class="boss__diff" aria-label={`Dificultad ${p.difficulty} de 5`}>
+    <span class="boss__diff" aria-label={t.difficulty(p.difficulty)}>
       {stars.map((on) => <span class={on ? 'on' : 'off'}>■</span>)}
     </span>
   </header>
@@ -22,32 +25,32 @@ const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
     <div class="boss__title-row">
       <span class="boss__icon" aria-hidden="true">{p.icon}</span>
       <div>
-        <h3 class="boss__title">{p.title}</h3>
-        <p class="boss__kind">{p.kind}</p>
+        <h3 class="boss__title">{tr(p.title, lang)}</h3>
+        <p class="boss__kind">{tr(p.kind, lang)}</p>
       </div>
     </div>
 
-    <p class="boss__tagline">{p.tagline}</p>
-    <p class="boss__desc">{p.description}</p>
+    <p class="boss__tagline">{tr(p.tagline, lang)}</p>
+    <p class="boss__desc">{tr(p.description, lang)}</p>
 
     {p.role && (
       <p class="boss__role">
-        <span>MI ROL:</span> {p.role}
+        <span>{t.myRole}</span> {tr(p.role, lang)}
       </p>
     )}
 
-    <h4 class="boss__subhead">LOOT OBTENIDO</h4>
+    <h4 class="boss__subhead">{t.loot}</h4>
     <ul class="boss__list">
-      {p.highlights.map((h) => <li>{h}</li>)}
+      {p.highlights.map((h) => <li>{tr(h, lang)}</li>)}
     </ul>
 
-    <ul class="chips" aria-label="Tecnologías">
-      {p.stack.map((s) => <li class="chip">{s}</li>)}
+    <ul class="chips" aria-label={t.tech}>
+      {p.stack.map((s) => <li class="chip">{tr(s, lang)}</li>)}
     </ul>
 
     <div class="boss__actions">
       <a class="btn" href={p.repo} target="_blank" rel="noopener">
-        ▶ {p.repoLabel ?? 'Ver código'}
+        ▶ {p.repoLabel ? tr(p.repoLabel, lang) : t.viewCode}
       </a>
       {p.demo && (
         <a class="btn btn--ghost" href={p.demo} target="_blank" rel="noopener">
