@@ -12,9 +12,14 @@ export interface Project {
   description: Text;
   highlights: Text[];
   stack: Text[];
-  repo: string;
+  /** URL del repo. Se omite cuando el repo es privado (`privateRepo`). */
+  repo?: string;
   /** Texto del enlace al repo (por si es una rama concreta) */
   repoLabel?: Text;
+  /** El código está en un repo privado: se muestra un candado en vez del enlace */
+  privateRepo?: boolean;
+  /** Proyecto todavía en desarrollo */
+  inProgress?: boolean;
   demo?: string;
   /** Dificultad del 1 al 5 (decorativo) */
   difficulty: number;
@@ -193,6 +198,51 @@ export const projects: Project[] = [
     repoLabel: { es: 'Repo (rama petVT)', en: 'Repo (petVT branch)' },
     difficulty: 4,
     icon: '🎀',
+    featured: true,
+  },
+  {
+    slug: 'myd-erp',
+    title: 'MYD ERP',
+    tagline: {
+      es: 'ERP con facturación electrónica y cotizaciones para una empresa real.',
+      en: 'ERP with e-invoicing and quotations for a real company.',
+    },
+    kind: { es: 'Prácticas preprofesionales · Equipo de 4', en: 'Internship · Team of 4' },
+    role: {
+      es: 'Backend: cotizaciones, ventas, integraciones externas y pruebas',
+      en: 'Backend: quotations, sales, external integrations and testing',
+    },
+    description: {
+      es: 'ERP que estoy desarrollando con mi equipo de prácticas para la empresa MYD. El backend es una API REST en Laravel 12 con Repository Pattern, Services y FormRequests, y el frontend una SPA en React 19 organizada por features. Ya cubre clientes, catálogos SUNAT, cotizaciones, comprobantes de venta con facturación electrónica vía Factiliza y reportes de campo; inventario y finanzas llegan en las siguientes fases.',
+      en: "ERP I'm building with my internship team for the company MYD. The backend is a Laravel 12 REST API using the Repository Pattern, Services and FormRequests, and the frontend is a React 19 SPA organized by features. It already covers customers, SUNAT catalogs, quotations, sales documents with e-invoicing through Factiliza and field reports; inventory and finance come in the next phases.",
+    },
+    highlights: [
+      {
+        es: 'Módulo de cotizaciones: búsqueda global, filtros, conteo por estado, aprobación y rechazo, condiciones comerciales y márgenes encadenados',
+        en: 'Quotations module: global search, filters, per-state counts, approval and rejection, commercial terms and chained margins',
+      },
+      {
+        es: 'Consultas de DNI, RUC, carnet de extranjería, SOAT y licencias: primero la BD, luego Factiliza, y se guarda el resultado',
+        en: 'DNI, RUC, foreign ID, SOAT and driver license lookups: database first, then Factiliza, and the result is stored',
+      },
+      {
+        es: 'Búsqueda predictiva de clientes por razón social, nombre o dirección con índices B-Tree',
+        en: 'Predictive customer search by business name, full name or address with B-Tree indexes',
+      },
+      {
+        es: 'Comprobantes de venta con filtros de búsqueda y descarga e impresión en PDF',
+        en: 'Sales documents with search filters plus PDF download and printing',
+      },
+      {
+        es: 'Pruebas unitarias y E2E con PHPUnit: auth, roles y permisos, catálogos, cotizaciones y ventas',
+        en: 'Unit and E2E tests with PHPUnit: auth, roles and permissions, catalogs, quotations and sales',
+      },
+    ],
+    stack: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Sanctum', 'Spatie Permission', 'DomPDF', 'PHPUnit', 'Factiliza API', 'React 19', 'TypeScript', 'Zustand', 'Tailwind', 'shadcn/ui'],
+    privateRepo: true,
+    inProgress: true,
+    difficulty: 5,
+    icon: '🧾',
     featured: true,
   },
 

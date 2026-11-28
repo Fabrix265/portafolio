@@ -13,50 +13,68 @@ const t = useT(lang);
 const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
 ---
 
-<article class="boss px-box reveal" id={p.slug}>
+<article class:list={['boss px-box reveal', { 'boss--current': p.inProgress }]} id={p.slug}>
   <header class="boss__bar">
-    <span class="boss__stage">BOSS {index + 1}</span>
+    <span class="boss__stage">
+      BOSS {index + 1}
+      {p.inProgress && (
+        <span class="wip-badge">
+          <span class="wip-badge__dot" aria-hidden="true">■</span>
+          {t.inProgress}
+        </span>
+      )}
+    </span>
     <span class="boss__diff" aria-label={t.difficulty(p.difficulty)}>
       {stars.map((on) => <span class={on ? 'on' : 'off'}>■</span>)}
     </span>
   </header>
 
   <div class="boss__body">
-    <div class="boss__title-row">
-      <span class="boss__icon" aria-hidden="true">{p.icon}</span>
-      <div>
-        <h3 class="boss__title">{tr(p.title, lang)}</h3>
-        <p class="boss__kind">{tr(p.kind, lang)}</p>
+    <div class="boss__main">
+      <div class="boss__title-row">
+        <span class="boss__icon" aria-hidden="true">{p.icon}</span>
+        <div>
+          <h3 class="boss__title">{tr(p.title, lang)}</h3>
+          <p class="boss__kind">{tr(p.kind, lang)}</p>
+        </div>
       </div>
+
+      <p class="boss__tagline">{tr(p.tagline, lang)}</p>
+      <p class="boss__desc">{tr(p.description, lang)}</p>
+
+      {p.role && (
+        <p class="boss__role">
+          <span>{t.myRole}</span> {tr(p.role, lang)}
+        </p>
+      )}
     </div>
 
-    <p class="boss__tagline">{tr(p.tagline, lang)}</p>
-    <p class="boss__desc">{tr(p.description, lang)}</p>
+    <div class="boss__side">
+      <h4 class="boss__subhead">{t.loot}</h4>
+      <ul class="boss__list">
+        {p.highlights.map((h) => <li>{tr(h, lang)}</li>)}
+      </ul>
 
-    {p.role && (
-      <p class="boss__role">
-        <span>{t.myRole}</span> {tr(p.role, lang)}
-      </p>
-    )}
+      <ul class="chips" aria-label={t.tech}>
+        {p.stack.map((s) => <li class="chip">{tr(s, lang)}</li>)}
+      </ul>
 
-    <h4 class="boss__subhead">{t.loot}</h4>
-    <ul class="boss__list">
-      {p.highlights.map((h) => <li>{tr(h, lang)}</li>)}
-    </ul>
-
-    <ul class="chips" aria-label={t.tech}>
-      {p.stack.map((s) => <li class="chip">{tr(s, lang)}</li>)}
-    </ul>
-
-    <div class="boss__actions">
-      <a class="btn" href={p.repo} target="_blank" rel="noopener">
-        ▶ {p.repoLabel ? tr(p.repoLabel, lang) : t.viewCode}
-      </a>
-      {p.demo && (
-        <a class="btn btn--ghost" href={p.demo} target="_blank" rel="noopener">
-          ★ Demo
-        </a>
-      )}
+      <div class="boss__actions">
+        {p.privateRepo || !p.repo ? (
+          <span class="btn btn--locked" title={t.privateRepoTitle}>
+            🔒 {t.privateRepo}
+          </span>
+        ) : (
+          <a class="btn" href={p.repo} target="_blank" rel="noopener">
+            ▶ {p.repoLabel ? tr(p.repoLabel, lang) : t.viewCode}
+          </a>
+        )}
+        {p.demo && (
+          <a class="btn btn--ghost" href={p.demo} target="_blank" rel="noopener">
+            ★ Demo
+          </a>
+        )}
+      </div>
     </div>
   </div>
 </article>
@@ -84,6 +102,13 @@ const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
     font-size: 0.6rem;
   }
 
+  .boss__stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
   .boss__diff {
     display: flex;
     gap: 3px;
@@ -104,6 +129,40 @@ const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
     gap: 16px;
     padding: 24px 20px 26px;
     flex: 1;
+  }
+
+  /* Columnas internas: invisibles en tarjetas normales, en dos columnas para el jefe actual */
+  .boss__main,
+  .boss__side {
+    display: contents;
+  }
+
+  .boss--current {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 981px) {
+    .boss--current .boss__body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 36px;
+    }
+
+    .boss--current .boss__main,
+    .boss--current .boss__side {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .boss--current .boss__side {
+      padding-left: 36px;
+      border-left: 2px dashed var(--red-lo);
+    }
+
+    .boss--current .boss__subhead {
+      margin-top: 0;
+    }
   }
 
   .boss__title-row {
