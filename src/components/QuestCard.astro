@@ -16,7 +16,15 @@ const num = String(index + 1).padStart(2, '0');
 <article class="quest px-box reveal" id={p.slug}>
   <div class="quest__top">
     <span class="quest__icon" aria-hidden="true">{p.icon}</span>
-    <span class="quest__num">QUEST {num}</span>
+    <span class="quest__num">
+      {p.inProgress && (
+        <span class="wip-badge">
+          <span class="wip-badge__dot" aria-hidden="true">■</span>
+          {t.inProgress}
+        </span>
+      )}
+      QUEST {num}
+    </span>
   </div>
 
   <h3 class="quest__title">{tr(p.title, lang)}</h3>
@@ -35,9 +43,15 @@ const num = String(index + 1).padStart(2, '0');
     {p.stack.map((s) => <li class="chip">{tr(s, lang)}</li>)}
   </ul>
 
-  <a class="btn btn--ghost btn--sm quest__link" href={p.repo} target="_blank" rel="noopener">
-    ▶ {p.repoLabel ? tr(p.repoLabel, lang) : t.viewCode}
-  </a>
+  {p.privateRepo || !p.repo ? (
+    <span class="btn btn--locked btn--sm quest__link" title={t.privateRepoTitle}>
+      🔒 {t.privateRepo}
+    </span>
+  ) : (
+    <a class="btn btn--ghost btn--sm quest__link" href={p.repo} target="_blank" rel="noopener">
+      ▶ {p.repoLabel ? tr(p.repoLabel, lang) : t.viewCode}
+    </a>
+  )}
 </article>
 
 <style>
@@ -66,6 +80,9 @@ const num = String(index + 1).padStart(2, '0');
   }
 
   .quest__num {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-family: var(--font-pixel);
     font-size: 0.55rem;
     color: var(--red);
