@@ -49,7 +49,7 @@ export const ui = {
 
     bossKicker: 'WORLD 1 · PROYECTOS DESTACADOS',
     bossSub:
-      'Los proyectos más grandes: un proyecto real de hackathon, un sistema para un cliente, Big Data, un experimento que se volvió muy personal y el ERP de mis prácticas, que sigue en batalla.',
+      'Los proyectos más grandes: un proyecto real de hackathon, un sistema para un cliente, Big Data, riesgo climático para una caja en la Cajathon, un experimento que se volvió muy personal y el ERP de mis prácticas, que sigue en batalla.',
     questKicker: 'WORLD 2 · OTROS PROYECTOS',
     questSub:
       'Agentes de IA, hardware, visión por computadora y machine learning. Proyectos más chicos donde probé cosas nuevas.',
@@ -117,7 +117,7 @@ export const ui = {
 
     bossKicker: 'WORLD 1 · FEATURED PROJECTS',
     bossSub:
-      'The biggest ones: a real-world hackathon project, a system for a client, Big Data, an experiment that became very personal and the ERP from my internship, still mid-battle.',
+      'The biggest ones: a real-world hackathon project, a system for a client, Big Data, climate risk for a microfinance bank at Cajathon, an experiment that became very personal and the ERP from my internship, still mid-battle.',
     questKicker: 'WORLD 2 · MORE PROJECTS',
     questSub:
       'AI agents, hardware, computer vision and machine learning. Smaller projects where I tried new things.',

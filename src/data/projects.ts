@@ -159,6 +159,50 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: 'cauce',
+    title: 'CAUCE · Caja Trujillo',
+    tagline: {
+      es: 'Machine learning que anticipa qué clientes caerán en mora por las lluvias.',
+      en: 'Machine learning that predicts which borrowers will fall behind because of heavy rains.',
+    },
+    kind: { es: 'Hackathon Cajathon · Equipo de 4', en: 'Cajathon hackathon · Team of 4' },
+    role: {
+      es: 'Datos y ML: extracción y limpieza de datos, cartera sintética, diseño de los modelos y pruebas',
+      en: 'Data and ML: data extraction and cleaning, synthetic portfolio, model design and testing',
+    },
+    description: {
+      es: 'Plataforma para el desafío de riesgos de Caja Trujillo: anticipar cómo las lluvias e inundaciones afectan a los microempresarios de su cartera. Un modelo climático estima la probabilidad de una emergencia por lluvias en cada distrito del Perú a 1–6 meses, y un modelo crediticio usa ese pronóstico para predecir en qué tramo de atraso estará cada crédito, su categoría SBS y la provisión que requerirá. El asesor recibe una lista priorizada de clientes y el jefe de zona, el gasto esperado en provisiones por agencia.',
+      en: "Platform for the risk challenge of Caja Trujillo, a Peruvian microfinance bank: anticipating how heavy rains and floods hit the small-business owners in its loan portfolio. A climate model estimates the probability of a rain emergency in every district of Peru 1–6 months ahead, and a credit model uses that forecast to predict each loan's arrears bucket, its SBS (Peru's banking regulator) risk category and the provision it will require. Loan officers get a prioritized client list and zone managers get the expected provisioning cost per branch.",
+    },
+    highlights: [
+      {
+        es: 'Ingesta y limpieza de datos climáticos reales (SENAMHI, INDECI, ENFEN, CENEPRED): 1891 distritos por mes de 2003 a 2025, sin fuga de información',
+        en: 'Ingestion and cleaning of real climate data (SENAMHI, INDECI, ENFEN, CENEPRED): 1,891 districts per month from 2003 to 2025, with no data leakage',
+      },
+      {
+        es: 'Cartera sintética de 3000 clientes y más de 10 mil créditos, donde las lluvias reales golpean los ingresos según el rubro y el tipo de negocio',
+        en: 'Synthetic portfolio of 3,000 clients and 10,702 loans, where real rainfall hits income depending on each business sector and type',
+      },
+      {
+        es: 'Comparación de RF, XGBoost, LightGBM, CatBoost, stacking y más con partición temporal y SHAP: ganó CatBoost (ROC-AUC 0,855 a un mes)',
+        en: 'Benchmark of RF, XGBoost, LightGBM, CatBoost, stacking and more on a time-based split with SHAP: CatBoost won (0.855 ROC-AUC one month ahead)',
+      },
+      {
+        es: 'Modelo crediticio-climático con AUC de deterioro de 0,883 (línea base 0,660) y 93,9 % de acierto en la categoría SBS',
+        en: 'Climate-aware credit model with 0.883 deterioration AUC (baseline 0.660) and 93.9% SBS category accuracy',
+      },
+      {
+        es: 'Pruebas unitarias con pytest de la ingesta, el dataset, las reglas SBS, el pronóstico y la API',
+        en: 'Unit tests with pytest for the ingestion, the dataset, the SBS rules, the forecast and the API',
+      },
+    ],
+    stack: ['Python', 'polars', 'scikit-learn', 'CatBoost', 'XGBoost', 'LightGBM', 'SHAP', 'Shapely', 'FastAPI', 'Celery', 'Supabase', 'React', 'pytest'],
+    repo: 'https://github.com/bragyan156/HackatonCajaTrujillo',
+    difficulty: 5,
+    icon: '🌧️',
+    featured: true,
+  },
+  {
     slug: 'alba',
     title: 'Alba-vt',
     tagline: {
