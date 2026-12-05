@@ -1,4 +1,5 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import { tr, type Project } from '../data/projects';
 import { useT, type Lang } from '../i18n/ui';
 
@@ -11,6 +12,13 @@ interface Props {
 const { project: p, index, lang } = Astro.props;
 const t = useT(lang);
 const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
+
+const media = p.media;
+// Versión grande para el visor (clic en la imagen) y póster del video
+const zoom = media?.type === 'image' ? await getImage({ src: media.src, width: 1600, format: 'webp' }) : null;
+const poster = media?.type === 'video' ? await getImage({ src: media.poster, width: 1120, format: 'webp' }) : null;
+// Ancho de la tarjeta: media columna en escritorio, todo el ancho en móvil
+const sizes = '(min-width: 981px) 560px, calc(100vw - 32px)';
 ---
 
 <article class="boss px-box reveal" id={p.slug}>
@@ -47,16 +55,55 @@ const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
       </p>
     )}
 
-    <details class="boss__loot">
-      <summary>
-        <h4 class="boss__subhead">
-          {t.loot} <span class="boss__loot-count">· {t.lootCount(p.highlights.length)}</span>
-        </h4>
-      </summary>
-      <ul class="boss__list">
-        {p.highlights.map((h) => <li>{tr(h, lang)}</li>)}
-      </ul>
-    </details>
+    <div class="boss__drops">
+      {/* Vista previa: cerrada por defecto para que la tarjeta se lea limpia */}
+      {media && media.type !== 'private' && (
+        <details class="boss__drop">
+          <summary>
+            <h4 class="boss__subhead">
+              {t.preview} <span class="boss__count">· {media.type === 'video' ? t.previewVideo : t.previewImage}</span>
+            </h4>
+          </summary>
+          <figure class="boss__media">
+            {media.type === 'image' && (
+              <button class="boss__shot" type="button" data-zoom={zoom?.src} data-alt={tr(media.alt, lang)} aria-label={`${t.zoom}: ${tr(media.alt, lang)}`}>
+                <Image src={media.src} alt={tr(media.alt, lang)} widths={[560, 1120]} sizes={sizes} />
+                <span class="boss__zoom-hint" aria-hidden="true">⤢ {t.zoom}</span>
+              </button>
+            )}
+            {media.type === 'video' && (
+              <video class="boss__shot" src={media.src} poster={poster?.src} muted loop playsinline preload="none" data-autoplay aria-label={tr(media.alt, lang)}></video>
+            )}
+            {media.note && (
+              <figcaption class="boss__note">
+                <span aria-hidden="true">{media.noteIcon ?? '🔒'}</span> {tr(media.note, lang)}
+              </figcaption>
+            )}
+          </figure>
+        </details>
+      )}
+
+      {/* Sin capturas por privacidad: misma fila, pero fija y con candado */}
+      {media?.type === 'private' && (
+        <div class="boss__drop boss__drop--locked">
+          <h4 class="boss__subhead">
+            {t.preview} <span class="boss__count">· {t.previewPrivate}</span>
+          </h4>
+          <p class="boss__locked-note">{tr(media.note, lang)}</p>
+        </div>
+      )}
+
+      <details class="boss__drop">
+        <summary>
+          <h4 class="boss__subhead">
+            {t.loot} <span class="boss__count">· {t.lootCount(p.highlights.length)}</span>
+          </h4>
+        </summary>
+        <ul class="boss__list">
+          {p.highlights.map((h) => <li>{tr(h, lang)}</li>)}
+        </ul>
+      </details>
+    </div>
 
     <ul class="chips" aria-label={t.tech}>
       {p.stack.map((s) => <li class="chip">{tr(s, lang)}</li>)}
@@ -123,6 +170,65 @@ const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
 
   .boss__diff .off {
     color: var(--red-lo);
+  }
+
+  /* ---------- Captura / video (dentro de VISTA PREVIA) ---------- */
+  .boss__media {
+    margin: 0 0 14px;
+    border: 2px solid var(--red-lo);
+    background: #000;
+  }
+
+  .boss__shot {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 0;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .boss__shot :global(img),
+  video.boss__shot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  button.boss__shot {
+    cursor: zoom-in;
+  }
+
+  .boss__zoom-hint {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 6px 8px;
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--red);
+    opacity: 0;
+    transition: opacity 0.15s steps(2);
+  }
+
+  button.boss__shot:hover .boss__zoom-hint,
+  button.boss__shot:focus-visible .boss__zoom-hint {
+    opacity: 1;
+  }
+
+  .boss__note {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--muted);
+    background: var(--bg);
+    border-top: 2px dashed var(--red-lo);
   }
 
   .boss__body {
@@ -194,14 +300,17 @@ const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
     margin-right: 6px;
   }
 
-  /* LOOT desplegable: cerrado por defecto, se abre deslizando hacia abajo */
-  .boss__loot {
-    interpolate-size: allow-keywords;
+  /* Desplegables (VISTA PREVIA y LOOT): cerrados por defecto, se abren deslizando */
+  .boss__drops {
     border-top: 2px dashed var(--red-lo);
+  }
+
+  .boss__drop {
+    interpolate-size: allow-keywords;
     border-bottom: 2px dashed var(--red-lo);
   }
 
-  .boss__loot::details-content {
+  .boss__drop::details-content {
     block-size: 0;
     overflow: hidden;
     transition:
@@ -209,11 +318,11 @@ const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
       content-visibility 0.3s steps(6) allow-discrete;
   }
 
-  .boss__loot[open]::details-content {
+  .boss__drop[open]::details-content {
     block-size: auto;
   }
 
-  .boss__loot summary {
+  .boss__drop summary {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -222,11 +331,12 @@ const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
     list-style: none;
   }
 
-  .boss__loot summary::-webkit-details-marker {
+  .boss__drop summary::-webkit-details-marker {
     display: none;
   }
 
-  .boss__loot summary::before {
+  .boss__drop summary::before,
+  .boss__drop--locked::before {
     content: '▶';
     flex: none;
     font-size: 0.7rem;
@@ -234,12 +344,38 @@ const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
     transition: transform 0.15s steps(2);
   }
 
-  .boss__loot[open] summary::before {
+  .boss__drop[open] summary::before {
     transform: rotate(90deg);
   }
 
-  .boss__loot summary:hover .boss__subhead {
+  .boss__drop summary:hover .boss__subhead {
     color: var(--red-hi);
+  }
+
+  /* Fila fija para proyectos sin capturas: no se abre */
+  .boss__drop--locked {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
+    padding: 12px 0;
+  }
+
+  .boss__drop--locked::before {
+    content: '🔒';
+    font-size: 0.75rem;
+  }
+
+  .boss__drop--locked .boss__subhead {
+    color: var(--muted);
+  }
+
+  .boss__locked-note {
+    grid-column: 2;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--muted);
   }
 
   .boss__subhead {
@@ -247,7 +383,7 @@ const stars = Array.from({ length: 5 }, (_, i) => i < p.difficulty);
     color: var(--red);
   }
 
-  .boss__loot-count {
+  .boss__count {
     color: var(--muted);
   }
 

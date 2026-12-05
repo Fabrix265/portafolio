@@ -1,4 +1,26 @@
+import type { ImageMetadata } from 'astro';
 import type { Lang, Text } from '../i18n/ui';
+import albaPoster from '../assets/projects/alba-poster.png';
+import elRocioLogin from '../assets/projects/el-rocio-login.png';
+import kioskoLogin from '../assets/projects/kiosko-login.png';
+import ripleyPipeline from '../assets/projects/ripley-pipeline.png';
+import cauceDashboard from '../assets/projects/cauce-dashboard.png';
+
+/**
+ * Imagen o video de la VISTA PREVIA. `private` muestra un aviso en lugar de capturas.
+ * `noteIcon` acompaña a la nota (por defecto 🔒, pensado para avisos de privacidad).
+ */
+export type ProjectMedia =
+  | { type: 'image'; src: ImageMetadata; alt: Text; note?: Text; noteIcon?: string }
+  /** `src` es una ruta de public/; el póster se ve mientras carga y con movimiento reducido */
+  | { type: 'video'; src: string; poster: ImageMetadata; alt: Text; note?: Text; noteIcon?: string }
+  | { type: 'private'; note: Text };
+
+/** Aviso para los proyectos con datos de clientes */
+const loginOnly: Text = {
+  es: 'Los datos son privados del cliente: solo se muestra el inicio de sesión.',
+  en: "The data is the client's and private: only the sign-in screen is shown.",
+};
 
 export interface Project {
   slug: string;
@@ -26,6 +48,8 @@ export interface Project {
   /** Icono pixel (emoji) */
   icon: string;
   featured?: boolean;
+  /** Captura, video o aviso de privacidad (solo en BOSS LEVELS) */
+  media?: ProjectMedia;
 }
 
 /** Devuelve el texto en el idioma pedido. Un string simple es igual en ambos idiomas. */
@@ -73,6 +97,18 @@ export const projects: Project[] = [
     difficulty: 5,
     icon: '🥑',
     featured: true,
+    media: {
+      type: 'image',
+      src: elRocioLogin,
+      alt: {
+        es: 'Pantalla de inicio de sesión de iTAL, la app de riego del Grupo El Rocío',
+        en: 'Sign-in screen of iTAL, the Grupo El Rocío irrigation app',
+      },
+      note: {
+        es: 'Los datos son privados de la empresa: solo se muestra el inicio de sesión.',
+        en: "The data is the company's and private: only the sign-in screen is shown.",
+      },
+    },
   },
   {
     slug: 'kiosko',
@@ -117,6 +153,12 @@ export const projects: Project[] = [
     difficulty: 4,
     icon: '🏪',
     featured: true,
+    media: {
+      type: 'image',
+      src: kioskoLogin,
+      alt: { es: 'Pantalla de inicio de sesión del sistema de la tienda', en: "Sign-in screen of the store's system" },
+      note: loginOnly,
+    },
   },
   {
     slug: 'ripley',
@@ -144,8 +186,8 @@ export const projects: Project[] = [
         en: 'Orchestration of the full ETL (extract, transform, load) on HDFS',
       },
       {
-        es: 'Privacidad diferencial con ruido de Laplace antes del análisis',
-        en: 'Differential privacy with Laplace noise before analysis',
+        es: 'Privacidad diferencial con ruido de Laplace sobre las métricas de tendencias',
+        en: 'Differential privacy with Laplace noise on the trend metrics',
       },
       {
         es: 'Análisis de sentimiento en español con el modelo BETO',
@@ -157,6 +199,14 @@ export const projects: Project[] = [
     difficulty: 4,
     icon: '📊',
     featured: true,
+    media: {
+      type: 'image',
+      src: ripleyPipeline,
+      alt: {
+        es: 'Diagrama del pipeline: ingesta de YouTube y Reddit, HDFS, limpieza con PySpark, sentimiento con BETO, tendencias con privacidad diferencial y Power BI',
+        en: 'Pipeline diagram: YouTube and Reddit ingestion, HDFS, PySpark cleaning, BETO sentiment, trends with differential privacy and Power BI',
+      },
+    },
   },
   {
     slug: 'cauce',
@@ -201,6 +251,19 @@ export const projects: Project[] = [
     difficulty: 5,
     icon: '🌧️',
     featured: true,
+    media: {
+      type: 'image',
+      src: cauceDashboard,
+      alt: {
+        es: 'Panel de CAUCE: saldo de la cartera, su evolución y los créditos por nivel de riesgo',
+        en: 'CAUCE dashboard: portfolio balance, its trend and loans by risk level',
+      },
+      note: {
+        es: 'Cartera sintética: los clientes y montos no son reales.',
+        en: 'Synthetic portfolio: the clients and amounts are not real.',
+      },
+      noteIcon: 'ℹ️',
+    },
   },
   {
     slug: 'alba',
@@ -243,6 +306,15 @@ export const projects: Project[] = [
     difficulty: 4,
     icon: '🎀',
     featured: true,
+    media: {
+      type: 'video',
+      src: '/media/alba-demo.webm',
+      poster: albaPoster,
+      alt: {
+        es: 'Demo: la terminal corre la demo de Alba y ella pasa por pensar, programar, responder, error y celebración',
+        en: 'Demo: the terminal runs the Alba demo and she goes through thinking, coding, answering, error and celebration',
+      },
+    },
   },
   {
     slug: 'myd-erp',
@@ -288,6 +360,13 @@ export const projects: Project[] = [
     difficulty: 5,
     icon: '🧾',
     featured: true,
+    media: {
+      type: 'private',
+      note: {
+        es: 'Sistema privado de la empresa: sin capturas por confidencialidad.',
+        en: 'Private company system: no screenshots, for confidentiality.',
+      },
+    },
   },
 
   // ───────────── SIDE QUESTS ─────────────
