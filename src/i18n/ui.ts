@@ -79,6 +79,12 @@ export const ui = {
     inProgress: 'EN PROCESO',
     privateRepo: 'Repo privado',
     privateRepoTitle: 'Es código de una empresa: el repositorio de GitHub es privado',
+    zoom: 'Ampliar',
+    close: 'Cerrar',
+    preview: 'VISTA PREVIA',
+    previewImage: 'imagen',
+    previewVideo: 'video',
+    previewPrivate: 'privada',
   },
   en: {
     metaTitle: 'Fabrizio Vidal · Portfolio',
@@ -147,6 +153,12 @@ export const ui = {
     inProgress: 'IN PROGRESS',
     privateRepo: 'Private repo',
     privateRepoTitle: "It's company code: the GitHub repository is private",
+    zoom: 'Enlarge',
+    close: 'Close',
+    preview: 'PREVIEW',
+    previewImage: 'image',
+    previewVideo: 'video',
+    previewPrivate: 'private',
   },
 } as const;
 
