@@ -44,12 +44,12 @@ export const ui = {
     barCoffee: 'Café',
     levels: 'niveles',
     techs: 'techs',
-    bugs: 'bugs',
+    hackathons: 'hackathons',
     scrollDown: 'Bajar a los proyectos',
 
     bossKicker: 'WORLD 1 · PROYECTOS DESTACADOS',
     bossSub:
-      'Los proyectos más grandes: un proyecto real de hackathon, un sistema para un cliente, Big Data, un experimento que se volvió muy personal y el ERP de mis prácticas, que sigue en batalla.',
+      'Los proyectos más grandes: un proyecto real de hackathon, un sistema para un cliente, Big Data, riesgo climático en la Cajathon de Caja Trujillo, un experimento que se volvió muy personal y el ERP de mis prácticas, que sigue en batalla.',
     questKicker: 'WORLD 2 · OTROS PROYECTOS',
     questSub:
       'Agentes de IA, hardware, visión por computadora y machine learning. Proyectos más chicos donde probé cosas nuevas.',
@@ -59,7 +59,7 @@ export const ui = {
     level: (n: number) => `Nivel ${n} de 5`,
 
     contactText:
-      '¿Tienes un proyecto, una práctica o solo quieres hablar de código? Escríbeme y responderé lo más rápido que pueda… si el contador llega a cero, necesitaré otra moneda.',
+      '¿Tienes un proyecto, una práctica o solo quieres hablar de código? Escríbeme y te responderé lo antes posible. ¡Rápido, o necesitarás otra moneda!',
     insertCoin: 'INSERT COIN',
 
     footerMade: 'Hecho con café y pixeles',
@@ -72,6 +72,7 @@ export const ui = {
     difficulty: (n: number) => `Dificultad ${n} de 5`,
     myRole: 'MI ROL:',
     loot: 'LOOT OBTENIDO',
+    lootCount: (n: number) => `${n} logros`,
     tech: 'Tecnologías',
     viewCode: 'Ver código',
     moreInfo: '+ Más info',
@@ -112,12 +113,12 @@ export const ui = {
     barCoffee: 'Coffee',
     levels: 'levels',
     techs: 'techs',
-    bugs: 'bugs',
+    hackathons: 'hackathons',
     scrollDown: 'Scroll down to the projects',
 
     bossKicker: 'WORLD 1 · FEATURED PROJECTS',
     bossSub:
-      'The biggest ones: a real-world hackathon project, a system for a client, Big Data, an experiment that became very personal and the ERP from my internship, still mid-battle.',
+      "The biggest ones: a real-world hackathon project, a system for a client, Big Data, climate risk at Caja Trujillo's Cajathon, an experiment that became very personal and the ERP from my internship, still mid-battle.",
     questKicker: 'WORLD 2 · MORE PROJECTS',
     questSub:
       'AI agents, hardware, computer vision and machine learning. Smaller projects where I tried new things.',
@@ -127,7 +128,7 @@ export const ui = {
     level: (n: number) => `Level ${n} of 5`,
 
     contactText:
-      "Got a project, an internship or just want to talk code? Message me and I'll reply as fast as I can… if the counter hits zero, I'll need another coin.",
+      "Got a project, an internship or just want to talk code? Message me and I'll get back to you as soon as I can. Hurry, or you'll need another coin!",
     insertCoin: 'INSERT COIN',
 
     footerMade: 'Made with coffee and pixels',
@@ -139,6 +140,7 @@ export const ui = {
     difficulty: (n: number) => `Difficulty ${n} of 5`,
     myRole: 'MY ROLE:',
     loot: 'LOOT EARNED',
+    lootCount: (n: number) => `${n} highlights`,
     tech: 'Technologies',
     viewCode: 'View code',
     moreInfo: '+ More info',

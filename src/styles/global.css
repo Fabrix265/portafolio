@@ -18,7 +18,8 @@
   --px: 4px; /* tamaño de "pixel" para bordes */
 
   --font-pixel: 'Press Start 2P', ui-monospace, monospace;
-  --font-body: 'VT323', ui-monospace, monospace;
+  /* Pixel para títulos y etiquetas; monoespaciada legible para el texto largo */
+  --font-body: 'IBM Plex Mono', ui-monospace, monospace;
 
   --wrap: 1180px;
 }
@@ -45,8 +46,8 @@ body {
   background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.4rem;
-  line-height: 1.2;
+  font-size: 1rem;
+  line-height: 1.6;
   overflow-x: hidden;
 }
 
@@ -255,9 +256,9 @@ body.no-crt .scanlines {
 
 .chip {
   font-family: var(--font-body);
-  font-size: 1.1rem;
-  line-height: 1;
-  padding: 5px 8px 4px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  padding: 4px 8px;
   color: var(--ink);
   background: var(--bg);
   border: 2px solid var(--red-lo);
@@ -295,7 +296,7 @@ body.no-crt .scanlines {
 
 .section-sub {
   color: var(--muted);
-  max-width: 60ch;
+  max-width: 68ch;
 }
 
 /* ---------- Animaciones ---------- */
