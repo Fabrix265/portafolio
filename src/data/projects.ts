@@ -165,14 +165,14 @@ export const projects: Project[] = [
       es: 'Machine learning que anticipa qué clientes caerán en mora por las lluvias.',
       en: 'Machine learning that predicts which borrowers will fall behind because of heavy rains.',
     },
-    kind: { es: 'Hackathon Cajathon · Equipo de 4', en: 'Cajathon hackathon · Team of 4' },
+    kind: { es: 'Cajathon, hackathon de Caja Trujillo · Equipo de 4', en: 'Cajathon, the Caja Trujillo hackathon · Team of 4' },
     role: {
       es: 'Datos y ML: extracción y limpieza de datos, cartera sintética, diseño de los modelos y pruebas',
       en: 'Data and ML: data extraction and cleaning, synthetic portfolio, model design and testing',
     },
     description: {
-      es: 'Plataforma para el desafío de riesgos de Caja Trujillo: anticipar cómo las lluvias e inundaciones afectan a los microempresarios de su cartera. Un modelo climático estima la probabilidad de una emergencia por lluvias en cada distrito del Perú a 1–6 meses, y un modelo crediticio usa ese pronóstico para predecir en qué tramo de atraso estará cada crédito, su categoría SBS y la provisión que requerirá. El asesor recibe una lista priorizada de clientes y el jefe de zona, el gasto esperado en provisiones por agencia.',
-      en: "Platform for the risk challenge of Caja Trujillo, a Peruvian microfinance bank: anticipating how heavy rains and floods hit the small-business owners in its loan portfolio. A climate model estimates the probability of a rain emergency in every district of Peru 1–6 months ahead, and a credit model uses that forecast to predict each loan's arrears bucket, its SBS (Peru's banking regulator) risk category and the provision it will require. Loan officers get a prioritized client list and zone managers get the expected provisioning cost per branch.",
+      es: 'Plataforma creada en la Cajathon, la hackathon de Caja Trujillo, para su desafío de riesgos: anticipar cómo las lluvias e inundaciones afectan a los microempresarios de su cartera. Un modelo climático estima la probabilidad de una emergencia por lluvias en cada distrito del Perú a 1–6 meses, y un modelo crediticio usa ese pronóstico para predecir en qué tramo de atraso estará cada crédito, su categoría SBS y la provisión que requerirá. El asesor recibe una lista priorizada de clientes y el jefe de zona, el gasto esperado en provisiones por agencia.',
+      en: "Platform built at Cajathon, the hackathon of Caja Trujillo (a Peruvian microfinance bank), for its risk challenge: anticipating how heavy rains and floods hit the small-business owners in its loan portfolio. A climate model estimates the probability of a rain emergency in every district of Peru 1–6 months ahead, and a credit model uses that forecast to predict each loan's arrears bucket, its SBS (Peru's banking regulator) risk category and the provision it will require. Loan officers get a prioritized client list and zone managers get the expected provisioning cost per branch.",
     },
     highlights: [
       {
